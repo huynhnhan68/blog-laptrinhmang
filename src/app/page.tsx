@@ -1,103 +1,112 @@
-import Image from "next/image";
-
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const lessons = [
+    {
+      id: 1,
+      title: "Tổng quan khóa học",
+      desc: "Giới thiệu nội dung, mục tiêu và ứng dụng của lập trình mạng.",
+      image: "/images/buoi1.jpg",
+      link: "/blog/buoi-1",
+    },
+    {
+      id: 2,
+      title: "Kiến thức nền tảng",
+      desc: "Các khái niệm cơ bản về mạng máy tính, mô hình OSI, TCP/IP.",
+      image: "/images/buoi2.jpg",
+      link: "/blog/buoi-2",
+    },
+    {
+      id: 3,
+      title: "Quản lý các luồng nhập xuất",
+      desc: "Cách xử lý I/O trong lập trình mạng, cơ chế blocking & non-blocking.",
+      image: "/images/buoi3.jpg",
+      link: "/blog/buoi-3",
+    },
+    {
+      id: 4,
+      title: "Quản lý địa chỉ kết nối mạng",
+      desc: "Địa chỉ IP, port và cách định danh kết nối trong ứng dụng mạng.",
+      image: "/images/buoi4.jpg",
+      link: "/blog/buoi-4",
+    },
+    {
+      id: 5,
+      title: "Lập trình Sockets TCP",
+      desc: "Tạo ứng dụng client/server TCP, truyền dữ liệu tin cậy.",
+      image: "/images/buoi5.jpg",
+      link: "/blog/buoi-5",
+    },
+    {
+      id: 6,
+      title: "Lập trình Socket UDP",
+      desc: "Giao tiếp không kết nối, tối ưu hiệu suất truyền dữ liệu.",
+      image: "/images/buoi6.jpg",
+      link: "/blog/buoi-6",
+    },
+    {
+      id: 7,
+      title: "Đa tuyến và Xử lý đồng thời",
+      desc: "Sử dụng threads để phục vụ nhiều client cùng lúc.",
+      image: "/images/buoi7.jpg",
+      link: "/blog/buoi-7",
+    },
+    {
+      id: 8,
+      title: "Multicast UDP & Java RMI",
+      desc: "Truyền thông nhóm và lập trình phân tán với Java RMI.",
+      image: "/images/buoi8.jpg",
+      link: "/blog/buoi-8",
+    },
+    {
+  id: 9,
+  title: "Ứng dụng thực tế & Triển khai dự án",
+  desc: "Tổng hợp, xây dựng ứng dụng mạng hoàn chỉnh và triển khai lên môi trường thực tế (Vercel/Docker).",
+  image: "/images/buoi9.jpg",
+  link: "/blog/buoi-9",
+},
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
+  ];
+
+  return (
+    <main className="max-w-6xl mx-auto p-6">
+      <h1 className="text-4xl font-extrabold mb-4 text-center text-gray-900">
+        💻 Khóa học Lập Trình Mạng
+      </h1>
+
+      <p className="text-gray-600 text-center mb-10 max-w-2xl mx-auto">
+        Lộ trình học gồm 8 buổi — từ kiến thức nền tảng đến các kỹ thuật lập trình mạng nâng cao.
+        Click vào từng mục để xem nội dung chi tiết!
+      </p>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {lessons.map((lesson) => (
           <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            key={lesson.id}
+            href={lesson.link}
+            className="block border rounded-xl overflow-hidden shadow-sm bg-white hover:shadow-lg hover:-translate-y-1 transition transform"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+            <img
+              src={lesson.image}
+              alt={lesson.title}
+              className="w-full h-40 object-cover"
             />
-            Deploy now
+            <div className="p-4">
+              <h2 className="text-lg font-semibold text-blue-600 mb-1">
+                Buổi {lesson.id}: {lesson.title}
+              </h2>
+              <p className="text-sm text-gray-700">{lesson.desc}</p>
+            </div>
           </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
+        ))}
+      </div>
+
+      <div className="text-center mt-12">
         <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="/blog"
+          className="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition"
         >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
+          📰 Xem thêm các bài viết chi tiết
         </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </div>
+    </main>
   );
 }
